@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | M.Ghiyas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Segoe UI,sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f8fafc;
+      color:#0f172a;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:92%;
+      position:fixed;
+      top:20px;
+      left:50%;
+      transform:translateX(-50%);
+      padding:18px 35px;
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:blur(14px);
+      border:1px solid #e2e8f0;
+      border-radius:24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .logo{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .logo h2{
+      font-size:28px;
+      color:#0f172a;
+    }
+
+    .logo p{
+      color:#64748b;
+      font-size:14px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#0f172a;
+      background:white;
+      border:1px solid #e2e8f0;
+      padding:12px 18px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:.3s;
+      font-weight:600;
+    }
+
+    .nav-links a:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .nav-links img{
+      width:20px;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:150px 8% 80px;
+    }
+
+    .hero-container{
+      width:100%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:20px;
+      color:#0f172a;
+    }
+
+    .hero-text span{
+      color:#2563eb;
+    }
+
+    .hero-text p{
+      color:#475569;
+      line-height:1.9;
+      font-size:17px;
+      margin-bottom:35px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 26px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .primary{
+      background:#2563eb;
+      color:white;
+      box-shadow:0 10px 20px rgba(37,99,235,0.2);
+    }
+
+    .primary:hover{
+      transform:translateY(-4px);
+    }
+
+    .secondary{
+      border:1px solid #cbd5e1;
+      color:#0f172a;
+      background:white;
+    }
+
+    .secondary:hover{
+      background:#f1f5f9;
+    }
+
+    .hero-image{
+      display:flex;
+      justify-content:center;
+      position:relative;
+    }
+
+   .circle{
+  width:380px;
+  height:380px;
+  border-radius:50%;
+  overflow:hidden;
+  border:6px solid white;
+  box-shadow:0 20px 40px rgba(37,99,235,0.15);
+}
+
+.circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+    /* SECTION */
+
+    section{
+      padding:90px 8%;
+    }
+
+    .title{
+      font-size:45px;
+      margin-bottom:50px;
+      text-align:center;
+      color:#0f172a;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:24px;
+      padding:35px;
+      border:1px solid #e2e8f0;
+      transition:.3s;
+      box-shadow:0 8px 20px rgba(0,0,0,0.04);
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card h3{
+      font-size:28px;
+      margin-bottom:16px;
+      color:#0f172a;
+    }
+
+    .card p{
+      color:#475569;
+      line-height:1.9;
+    }
+
+    /* SKILLS */
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .skill-box{
+      background:white;
+      border:1px solid #e2e8f0;
+      padding:30px;
+      border-radius:22px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.04);
+      transition:.3s;
+    }
+
+    .skill-box:hover{
+      transform:translateY(-5px);
+    }
+
+    .skill-box h4{
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .skill-box p{
+      color:#64748b;
+      margin-bottom:18px;
+      line-height:1.8;
+    }
+
+    .progress-bar{
+      width:100%;
+      height:14px;
+      background:#e2e8f0;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .progress{
+      height:100%;
+      border-radius:20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:11px;
+      font-weight:bold;
+    }
+
+    .html{
+      width:80%;
+      background:#2563eb;
+    }
+
+    .css{
+      width:79%;
+      background:#3b82f6;
+    }
+
+    .js{
+      width:70%;
+      background:#1d4ed8;
+    }
+
+    .ui{
+      width:75%;
+      background:#60a5fa;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px;
+      text-align:center;
+      color:#64748b;
+      border-top:1px solid #e2e8f0;
+      background:white;
+      margin-top:40px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-container{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .circle{
+        width:300px;
+        height:300px;
+        font-size:90px;
+      }
+
+      .hero-text h1{
+        font-size:48px;
+      }
+
+      .navbar{
+        flex-direction:column;
+        gap:18px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      <h2>M.Ghiyas</h2>
+      <p>Portfolio Programmer</p>
+    </div>
+
+    <div class="nav-links">
+
+      <a href="https://instagram.com/ghiyassajaa" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+        @ghiyassajaa
+      </a>
+
+      <a href="#">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+        WhatsApp
+      </a>
+
+      <a href="#">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        Facebook
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div class="hero-text">
+
+        <h1>
+          Hi, I'm <span>Ghiyas</span><br>
+          Frontend Programmer
+        </h1>
+
+        <p>
+          Saya adalah siswa SMK Wikrama jurusan PPLG yang tertarik dalam
+          dunia programming dan pengembangan website modern. Saya suka
+          membuat tampilan website yang clean, responsive, dan nyaman dilihat.
+          Selain coding, saya juga memiliki hobi bermain basket dan berenang.
+        </p>
+
+        <div class="buttons">
+          <a href="#" class="btn primary">Contact Me</a>
+          <a href="#skills" class="btn secondary">My Skills</a>
+        </div>
+
+      </div>
+
+    <div class="hero-image">
+
+  <div class="circle">
+    <img src="giyas.jpg" alt="Foto Saya">
+  </div>
+
+</div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section>
+
+    <h2 class="title">About Me</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>👨‍💻 Programmer</h3>
+        <p>
+          Saya suka belajar dan mengembangkan skill di bidang HTML,
+          CSS, dan JavaScript untuk membuat website modern.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🏀 Basket</h3>
+        <p>
+          Basket membantu saya meningkatkan kerja sama tim,
+          fokus, dan semangat kompetitif.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🏊 Renang</h3>
+        <p>
+          Renang membantu saya menjaga kesehatan tubuh dan
+          meningkatkan konsentrasi.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACHIEVEMENT -->
+
+  <section>
+
+    <h2 class="title">Achievement</h2>
+
+    <div class="card">
+
+      <h3>🏆 Sertifikat Dicoding</h3>
+
+      <p>
+        Saya mendapatkan sertifikat Dicoding sebagai hasil dari belajar
+        dan mengembangkan kemampuan di bidang programming dan teknologi.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2 class="title">My Skills</h2>
+
+    <div class="skills">
+
+      <div class="skill-box">
+        <h4>HTML</h4>
+        <p>Membuat struktur website responsive dan modern.</p>
+
+        <div class="progress-bar">
+          <div class="progress html">80%</div>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h4>CSS</h4>
+        <p>Mendesain tampilan website lebih menarik dan elegan.</p>
+
+        <div class="progress-bar">
+          <div class="progress css">79%</div>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h4>JavaScript</h4>
+        <p>Membuat website menjadi interaktif dan dinamis.</p>
+
+        <div class="progress-bar">
+          <div class="progress js">70%</div>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h4>UI Design</h4>
+        <p>Membuat desain interface yang nyaman dilihat.</p>
+
+        <div class="progress-bar">
+          <div class="progress ui">75%</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Portfolio - M.Ghiyas Nazmus Syakib
+  </footer>
+
+</body>
+</html>
